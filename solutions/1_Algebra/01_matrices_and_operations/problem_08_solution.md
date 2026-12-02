@@ -1,100 +1,89 @@
-# Exercise 7 — Identity Matrix, Zero Matrix, and Powers
+# Exercise 8 — Row Operations and Their Reversibility
 
 ## 1. Problem Statement
 
 For
 \[
-A=\begin{pmatrix}2&1\\0&2\end{pmatrix},
+A=\begin{pmatrix}1&2&-1\\2&4&1\\-1&1&3\end{pmatrix},
 \]
-compute \(AI\), \(IA\), \(A+0\), \(A^2\), and \(A^3\). Explain the roles of the identity matrix \(I\) and zero matrix \(0\), and describe the pattern in successive powers.
+perform in order:
+1. \(R_2\leftarrow R_2-2R_1\),
+2. \(R_3\leftarrow R_3+R_1\),
+3. interchange \(R_2\) and \(R_3\).
+
+Write the matrix after each operation and state an operation that reverses each one.
 
 ## 2. Theoretical Background
 
-For square matrices, the identity matrix
-\[
-I=\begin{pmatrix}1&0\\0&1\end{pmatrix}
-\]
-acts as the multiplicative identity: \(AI=IA=A\). The zero matrix has all entries equal to zero and acts as the additive identity: \(A+0=A\).
+An elementary row operation changes rows in one of three ways: (i) interchange two rows, (ii) multiply a row by a nonzero scalar, or (iii) add a multiple of one row to another row. Each is reversible:
+- a row interchange is reversed by the same interchange;
+- adding \(k\) times one row to another is reversed by adding \(-k\) times that row;
+- multiplying by \(k\ne0\) is reversed by multiplying by \(1/k\).
 
-A positive integer power is repeated matrix multiplication:
-\(A^2=AA\), \(A^3=AAA\). Matrix multiplication is not entrywise, so powers must be computed with row-column products.
+The reversibility matters in Gaussian elimination because these operations preserve the solution set of a linear system when applied to its augmented matrix.
 
 ## 3. Detailed Step-by-Step Solution
 
-### Step 1: Multiply by the identity
+### Step 1: Apply \(R_2\leftarrow R_2-2R_1\)
 
+The original rows are \(R_1=(1,2,-1)\) and \(R_2=(2,4,1)\). First calculate
 \[
-AI=
-\begin{pmatrix}2&1\\0&2\end{pmatrix}
-\begin{pmatrix}1&0\\0&1\end{pmatrix}
-=
-\begin{pmatrix}2&1\\0&2\end{pmatrix}=A.
+2R_1=(2,4,-2).
 \]
-Similarly,
+Then
 \[
-IA=
-\begin{pmatrix}1&0\\0&1\end{pmatrix}
-\begin{pmatrix}2&1\\0&2\end{pmatrix}
-=
-\begin{pmatrix}2&1\\0&2\end{pmatrix}=A.
+R_2-2R_1=(2,4,1)-(2,4,-2)=(0,0,3).
 \]
-
-### Step 2: Add the zero matrix
-
+The other rows remain unchanged:
 \[
-A+0=
-\begin{pmatrix}2&1\\0&2\end{pmatrix}
-+\begin{pmatrix}0&0\\0&0\end{pmatrix}
-=\begin{pmatrix}2&1\\0&2\end{pmatrix}.
+A_1=\begin{pmatrix}1&2&-1\\0&0&3\\-1&1&3\end{pmatrix}.
 \]
+The inverse operation is \(R_2\leftarrow R_2+2R_1\).
 
-### Step 3: Calculate \(A^2\)
+### Step 2: Apply \(R_3\leftarrow R_3+R_1\)
 
+Use the current \(R_1=(1,2,-1)\) and \(R_3=(-1,1,3)\):
 \[
-A^2=AA=
-\begin{pmatrix}
-2(2)+1(0)&2(1)+1(2)\\
-0(2)+2(0)&0(1)+2(2)
-\end{pmatrix}
-=
-\begin{pmatrix}4&4\\0&4\end{pmatrix}.
+R_3+R_1=(-1,1,3)+(1,2,-1)=(0,3,2).
 \]
-
-### Step 4: Calculate \(A^3=A^2A\)
-
+Thus
 \[
-A^3=
-\begin{pmatrix}4&4\\0&4\end{pmatrix}
-\begin{pmatrix}2&1\\0&2\end{pmatrix}
-=
-\begin{pmatrix}
-4(2)+4(0)&4(1)+4(2)\\
-0(2)+4(0)&0(1)+4(2)
-\end{pmatrix}
-=
-\begin{pmatrix}8&12\\0&8\end{pmatrix}.
+A_2=\begin{pmatrix}1&2&-1\\0&0&3\\0&3&2\end{pmatrix}.
 \]
+The inverse operation is \(R_3\leftarrow R_3-R_1\).
+
+### Step 3: Interchange \(R_2\) and \(R_3\)
+
+Swap the second and third rows of \(A_2\):
+\[
+A_3=\begin{pmatrix}1&2&-1\\0&3&2\\0&0&3\end{pmatrix}.
+\]
+The inverse operation is to interchange \(R_2\) and \(R_3\) again.
 
 ## 4. Verification and Consistency Checks
 
-Multiplying \(A^2\) by \(A\) gives the displayed \(A^3\). The diagonal entries follow \(2,4,8\), which are \(2^1,2^2,2^3\). The upper-right entries are \(1,4,12\); for these powers the values are \(n2^{n-1}\) for \(n=1,2,3\). Thus the pattern is consistent with
-\[
-A^n=\begin{pmatrix}2^n&n2^{n-1}\\0&2^n\end{pmatrix}\quad(n\ge1).
-\]
-This pattern can also be justified by writing \(A=2I+N\), where \(N=\begin{pmatrix}0&1\\0&0\end{pmatrix}\) and \(N^2=0\). The binomial expansion then has only its first two terms:
-\((2I+N)^n=2^nI+n2^{n-1}N\).
+Reverse the final sequence:
+1. Swap rows 2 and 3 of \(A_3\), recovering \(A_2\).
+2. Apply \(R_3\leftarrow R_3-R_1\), recovering \(A_1\).
+3. Apply \(R_2\leftarrow R_2+2R_1\), recovering the original \(A\).
+
+The calculations also check directly: \(R_2-2R_1=(0,0,3)\) and \(R_3+R_1=(0,3,2)\). Each row operation affects only the specified row(s).
 
 ## 5. Final Answer
 
 \[
-\boxed{AI=IA=A=\begin{pmatrix}2&1\\0&2\end{pmatrix}},\qquad
-\boxed{A+0=A}
+\boxed{A_1=\begin{pmatrix}1&2&-1\\0&0&3\\-1&1&3\end{pmatrix}}
 \]
 \[
-\boxed{A^2=\begin{pmatrix}4&4\\0&4\end{pmatrix}},\qquad
-\boxed{A^3=\begin{pmatrix}8&12\\0&8\end{pmatrix}}.
+\boxed{A_2=\begin{pmatrix}1&2&-1\\0&0&3\\0&3&2\end{pmatrix}}
 \]
-For \(n\ge1\), the observed general pattern is
 \[
-\boxed{A^n=\begin{pmatrix}2^n&n2^{n-1}\\0&2^n\end{pmatrix}.}
+\boxed{A_3=\begin{pmatrix}1&2&-1\\0&3&2\\0&0&3\end{pmatrix}}
+\]
+
+The reversing operations, in the same order as the original operations, are:
+\[
+\boxed{R_2\leftarrow R_2+2R_1;\quad
+R_3\leftarrow R_3-R_1;\quad
+\text{swap }R_2\text{ and }R_3.}
 \]
